@@ -6,17 +6,18 @@ import { Movies } from './pages/Movies'
 import { TvShows } from './pages/TvShows'
 import { SearchMedia } from './pages/SearchMedia'
 import { NotFound } from './pages/NotFound'
+import { Actors } from './pages/Actors'
 
 const myrouter=createBrowserRouter([
   {
     element:<Header/>,
     children:[
-      {path:'/', element:<Home/>},
-      {path:'/movies', element:<Movies/>},
-      {path:'/tv', element:<TvShows/>},
-      {path:'/search', element:<SearchMedia/>},
-      {path:'*', element:<NotFound/>}
-
+    {path:'/', element:<Home/>},
+    {path:'/movies', element:<Movies/>},
+    {path:'/tv', element:<TvShows/>},
+    {path:'/search', element:<SearchMedia/>},
+    {path:'/actors', element:<Actors/>},
+    {path:'*', element:<NotFound/>}
     ]
   }
 ])

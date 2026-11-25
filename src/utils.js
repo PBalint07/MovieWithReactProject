@@ -28,3 +28,33 @@ export const getTv=async ()=>{
     const response=await api.get("/discover/tv")
     return response.data.results
 }
+
+export const getPopularPeople = async (page = 1) => {
+    const response = await api.get('/person/popular', {
+        params: {page}
+    })
+    return response.data
+}
+
+export const searchPeople=async ()=>{
+    const response=await api.get("/person/popular")
+    return response.data.results
+}
+
+export const getPersonDetails=async ()=>{
+    const response=await api.get(`/person/${id}`)
+    return response.data.results
+}
+
+export const getPersonCredits=async ()=>{
+    const response=await api.get(`/person/${id}/movie_credits`)
+    return response.data.results
+}
+
+export const getCredits = async (type, id) => {
+    const response = await api.get(`/${type}/${id}/credits`)
+    return response.data.cast
+}
+
+
+
