@@ -36,19 +36,20 @@ export const getPopularPeople = async (page = 1) => {
     return response.data
 }
 
-export const searchPeople=async ()=>{
-    const response=await api.get("/person/popular")
-    return response.data.results
+export const searchPeople = async (query, page = 1) => {
+    const response = await api.get('/search/person', {
+        params: { query, page }
+    })
+    return response.data
+}
+export const getPersonDetails = async (id)=>{
+    const response = await api.get(`/person/${id}`)
+    return response.data
 }
 
-export const getPersonDetails=async ()=>{
-    const response=await api.get(`/person/${id}`)
-    return response.data.results
-}
-
-export const getPersonCredits=async ()=>{
+export const getPersonCredits=async (id)=>{
     const response=await api.get(`/person/${id}/movie_credits`)
-    return response.data.results
+    return response.data.cast
 }
 
 export const getCredits = async (type, id) => {
@@ -58,3 +59,14 @@ export const getCredits = async (type, id) => {
 
 
 
+
+// ÚJ: filmek és sorozatok keresése a közös keresőoldalon
+export const getSearchMedia = async (query, page = 1) => {
+    const response = await api.get('/search/multi', {
+        params: { query, page }
+    })
+    return {
+        ...response.data,
+        results: response.data.results.filter(item => item.media_type === 'movie' || item.media_type === 'tv')
+    }
+}

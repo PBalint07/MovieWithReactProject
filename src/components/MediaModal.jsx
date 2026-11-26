@@ -23,12 +23,12 @@ export const MediaModal = ({ media, type, onClose }) => {
 
             <div className="bg-[#170909] text-white border border-red-900 rounded-lg w-full max-w-3xl max-h-[90vh] overflow-y-auto p-5 relative" onClick={e => e.stopPropagation()}>
 
-                {/* Bezárás */}
+
                 <button type="button" onClick={onClose} className="absolute right-3 top-3 btn btn-sm bg-red-900 text-white z-10">
                     X
                 </button>
 
-                {/* Film képe */}
+
                 {media.backdrop_path &&
                     <img
                         src={img_500 + media.backdrop_path}
@@ -37,7 +37,7 @@ export const MediaModal = ({ media, type, onClose }) => {
                     />
                 }
 
-                {/* Film adatai */}
+
                 <h2 className="text-2xl font-bold mt-4">
                     {media.title || media.name}
                 </h2>
@@ -50,7 +50,7 @@ export const MediaModal = ({ media, type, onClose }) => {
                     {media.overview || 'Nincs leírás.'}
                 </p>
 
-                {/* Szereplők carousel */}
+
                 <h3 className="text-xl font-bold text-red-400 mb-3">
                     Szereplők
                 </h3>
@@ -61,7 +61,6 @@ export const MediaModal = ({ media, type, onClose }) => {
                     <p>Nincs szereplőadat.</p>
                 ) : (
                     <Carousel
-                        // JAVÍTVA: AliceCarousel helyett Carousel
                         mouseTracking
                         disableDotsControls
                         responsive={{
